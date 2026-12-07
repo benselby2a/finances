@@ -830,10 +830,11 @@ menu {
     display: grid;
     /* Date and amount size to their content so the title gets the
        remaining width, instead of being squeezed into a third. */
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "date title amount"
-      "details details actions";
+      "title amount"
+      "date date"
+      "details actions";
     column-gap: 10px;
     row-gap: 4px;
   }
@@ -898,8 +899,9 @@ menu {
 
   .payments-table tbody tr.no-mobile-details {
     grid-template-areas:
-      "date title amount"
-      "actions actions actions";
+      "title amount"
+      "date date"
+      "actions actions";
   }
 
   .payments-table tbody td[data-label="Actions"] button {
