@@ -833,10 +833,10 @@ menu {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "title amount"
-      "date date"
+      "date actions"
       "details actions";
     column-gap: 10px;
-    row-gap: 4px;
+    row-gap: 0;
   }
 
   .payments-table tbody td {
@@ -900,8 +900,7 @@ menu {
   .payments-table tbody tr.no-mobile-details {
     grid-template-areas:
       "title amount"
-      "date date"
-      "actions actions";
+      "date actions";
   }
 
   .payments-table tbody td[data-label="Actions"] button {
@@ -966,8 +965,35 @@ menu {
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
-    min-height: 2.3em;
     min-width: 0;
+  }
+
+  /* Reserve two lines on the row (not the text) so heights stay equal
+     while the emoji stays vertically centred on the name. */
+  .payments-table tbody td[data-label="Expense"] .payment-title {
+    min-height: 2.3em;
+  }
+
+  /* Denser payments cards: drop the tiny field labels (the content is
+     self-explanatory) and render the date as a muted caption. */
+  .payments-table tbody tr:has(td[data-label="Date"]) td::before {
+    display: none;
+  }
+
+  .payments-table tbody td[data-label="Date"] {
+    color: var(--muted);
+    font-size: 12px;
+    padding-top: 0;
+    padding-bottom: 2px;
+  }
+
+  .payments-table tbody td[data-label="Details"] {
+    padding-top: 0;
+  }
+
+  .payments-table tbody tr:has(td[data-label="Date"]) td[data-label="Actions"] {
+    align-self: end;
+    padding-top: 0;
   }
 
   .payments-table tbody td[data-label="Expense"] .payment-title > .pill {
