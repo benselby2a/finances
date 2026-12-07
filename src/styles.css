@@ -828,7 +828,9 @@ menu {
     margin-bottom: 10px;
     background: var(--card);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    /* Date and amount size to their content so the title gets the
+       remaining width, instead of being squeezed into a third. */
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
       "date title amount"
       "details details actions";
@@ -952,6 +954,22 @@ menu {
   .payment-title {
     font-size: 15px;
     line-height: 1.15;
+  }
+
+  /* Always reserve exactly two lines for the name (clamped with an
+     ellipsis) so every card has the same height regardless of length. */
+  .payments-table tbody td[data-label="Expense"] .payment-title > span:not(.pill) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    min-height: 2.3em;
+    min-width: 0;
+  }
+
+  .payments-table tbody td[data-label="Expense"] .payment-title > .pill {
+    flex-shrink: 0;
   }
 
   .payment-subtitle-desktop {
